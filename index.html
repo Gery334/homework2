@@ -7,543 +7,123 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0f0e17;
-      --surface: #1a1928;
-      --surface2: #22203a;
-      --accent: #ff6b35;
-      --accent2: #ffd166;
-      --text: #fffffe;
-      --muted: #a7a9be;
-      --card-border: rgba(255,255,255,0.07);
-      --glow: rgba(255,107,53,0.25);
+      --bg: #0f0e17; --surface: #1a1928; --surface2: #22203a;
+      --accent: #ff6b35; --accent2: #ffd166; --text: #fffffe;
+      --muted: #a7a9be; --card-border: rgba(255,255,255,0.07); --glow: rgba(255,107,53,0.25);
     }
-
     html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* Animated background */
+    body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
     body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(255,107,53,0.08) 0%, transparent 60%),
-        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,209,102,0.06) 0%, transparent 50%);
-      pointer-events: none;
-      z-index: 0;
+      content: ''; position: fixed; inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(255,107,53,0.08) 0%, transparent 60%),
+                  radial-gradient(ellipse 60% 40% at 80% 80%, rgba(255,209,102,0.06) 0%, transparent 50%);
+      pointer-events: none; z-index: 0;
     }
-
-    /* ── HEADER ── */
-    header {
-      position: relative;
-      z-index: 10;
-      text-align: center;
-      padding: 3.5rem 1.5rem 2rem;
-    }
-
-    .logo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: var(--surface2);
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      padding: 0.35rem 1rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent2);
-      margin-bottom: 1.25rem;
-      animation: fadeDown 0.6s ease both;
-    }
-
-    h1 {
-      font-family: 'Fraunces', serif;
-      font-size: clamp(2.4rem, 6vw, 4.5rem);
-      font-weight: 900;
-      line-height: 1.05;
-      animation: fadeDown 0.6s 0.1s ease both;
-    }
-
-    h1 span {
-      background: linear-gradient(135deg, var(--accent), var(--accent2));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .subtitle {
-      color: var(--muted);
-      font-size: 1rem;
-      margin-top: 0.75rem;
-      animation: fadeDown 0.6s 0.2s ease both;
-    }
-
-    /* ── UPLOAD SECTION ── */
-    .upload-wrap {
-      position: relative;
-      z-index: 10;
-      max-width: 640px;
-      margin: 2.5rem auto 0;
-      padding: 0 1.5rem;
-      animation: fadeUp 0.7s 0.3s ease both;
-    }
-
-    .upload-card {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 0 40px var(--glow);
-    }
-
-    .field-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.75rem;
-      margin-bottom: 0.75rem;
-    }
-
+    header { position: relative; z-index: 10; text-align: center; padding: 3.5rem 1.5rem 2rem; }
+    .logo-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--surface2); border: 1px solid var(--card-border); border-radius: 100px; padding: 0.35rem 1rem; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent2); margin-bottom: 1.25rem; animation: fadeDown 0.6s ease both; }
+    h1 { font-family: 'Fraunces', serif; font-size: clamp(2.4rem, 6vw, 4.5rem); font-weight: 900; line-height: 1.05; animation: fadeDown 0.6s 0.1s ease both; }
+    h1 span { background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .subtitle { color: var(--muted); font-size: 1rem; margin-top: 0.75rem; animation: fadeDown 0.6s 0.2s ease both; }
+    .upload-wrap { position: relative; z-index: 10; max-width: 640px; margin: 2.5rem auto 0; padding: 0 1.5rem; animation: fadeUp 0.7s 0.3s ease both; }
+    .upload-card { background: var(--surface); border: 1px solid var(--card-border); border-radius: 20px; padding: 2rem; box-shadow: 0 0 40px var(--glow); }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
     @media (max-width: 500px) { .field-row { grid-template-columns: 1fr; } }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    label {
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    input[type="text"], input[type="number"] {
-      background: var(--surface2);
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 0.65rem 0.9rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-      width: 100%;
-    }
-
-    input[type="text"]:focus, input[type="number"]:focus {
-      border-color: var(--accent);
-    }
-
-    .drop-zone {
-      border: 2px dashed rgba(255,107,53,0.35);
-      border-radius: 14px;
-      padding: 2rem 1rem;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      margin: 0.75rem 0;
-      position: relative;
-    }
-
-    .drop-zone:hover, .drop-zone.drag-over {
-      border-color: var(--accent);
-      background: rgba(255,107,53,0.06);
-    }
-
-    .drop-icon {
-      font-size: 2.5rem;
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 0.4rem; }
+    label { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    input[type="text"] { background: var(--surface2); border: 1px solid var(--card-border); border-radius: 10px; color: var(--text); padding: 0.65rem 0.9rem; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; outline: none; transition: border-color 0.2s; width: 100%; }
+    input[type="text"]:focus { border-color: var(--accent); }
+    .drop-zone { border: 2px dashed rgba(255,107,53,0.35); border-radius: 14px; padding: 2rem 1rem; text-align: center; cursor: pointer; transition: all 0.2s; margin: 0.75rem 0; }
+    .drop-zone:hover, .drop-zone.drag-over { border-color: var(--accent); background: rgba(255,107,53,0.06); }
+    .drop-icon { font-size: 2.5rem; margin-bottom: 0.5rem; display: block; }
     .drop-zone p { color: var(--muted); font-size: 0.9rem; }
     .drop-zone strong { color: var(--accent); }
-
     #file-input { display: none; }
-
-    .preview-strip {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-top: 0.75rem;
-    }
-
-    .thumb {
-      width: 70px;
-      height: 70px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 2px solid var(--accent);
-      position: relative;
-    }
-
-    .thumb-wrap {
-      position: relative;
-      display: inline-block;
-    }
-
-    .thumb-remove {
-      position: absolute;
-      top: -6px; right: -6px;
-      background: var(--accent);
-      color: white;
-      border: none;
-      border-radius: 50%;
-      width: 18px; height: 18px;
-      font-size: 10px;
-      cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
-      font-weight: bold;
-    }
-
-    .submit-btn {
-      width: 100%;
-      background: linear-gradient(135deg, var(--accent), #e05a2b);
-      color: white;
-      border: none;
-      border-radius: 12px;
-      padding: 0.85rem;
-      font-family: 'DM Sans', sans-serif;
-      font-size: 1rem;
-      font-weight: 500;
-      cursor: pointer;
-      margin-top: 0.75rem;
-      transition: transform 0.15s, box-shadow 0.15s;
-      letter-spacing: 0.03em;
-    }
-
-    .submit-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(255,107,53,0.35);
-    }
-
-    .submit-btn:active { transform: translateY(0); }
-
-    /* ── GALLERY ── */
-    .gallery-section {
-      position: relative;
-      z-index: 10;
-      max-width: 1200px;
-      margin: 4rem auto 0;
-      padding: 0 1.5rem 5rem;
-    }
-
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1.75rem;
-    }
-
-    .section-title {
-      font-family: 'Fraunces', serif;
-      font-size: 1.75rem;
-      font-weight: 700;
-    }
-
-    .count-badge {
-      background: var(--surface2);
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      padding: 0.25rem 0.85rem;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-btn {
-      background: var(--surface2);
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      color: var(--muted);
-      padding: 0.3rem 0.9rem;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-family: 'DM Sans', sans-serif;
-    }
-
-    .filter-btn:hover, .filter-btn.active {
-      background: var(--accent);
-      color: white;
-      border-color: var(--accent);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .hw-card {
-      background: var(--surface);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      overflow: hidden;
-      transition: transform 0.2s, box-shadow 0.2s;
-      animation: fadeUp 0.4s ease both;
-    }
-
-    .hw-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      aspect-ratio: 4/3;
-      background: var(--surface2);
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%; height: 100%;
-      object-fit: cover;
-      transition: transform 0.3s;
-    }
-
+    .preview-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+    .thumb { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; border: 2px solid var(--accent); }
+    .thumb-wrap { position: relative; display: inline-block; }
+    .thumb-remove { position: absolute; top: -6px; right: -6px; background: var(--accent); color: white; border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+    .submit-btn { width: 100%; background: linear-gradient(135deg, var(--accent), #e05a2b); color: white; border: none; border-radius: 12px; padding: 0.85rem; font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500; cursor: pointer; margin-top: 0.75rem; transition: transform 0.15s, box-shadow 0.15s; letter-spacing: 0.03em; }
+    .submit-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(255,107,53,0.35); }
+    .submit-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .gallery-section { position: relative; z-index: 10; max-width: 1200px; margin: 4rem auto 0; padding: 0 1.5rem 5rem; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.75rem; }
+    .section-title { font-family: 'Fraunces', serif; font-size: 1.75rem; font-weight: 700; }
+    .count-badge { background: var(--surface2); border: 1px solid var(--card-border); border-radius: 100px; padding: 0.25rem 0.85rem; font-size: 0.82rem; color: var(--muted); }
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    .filter-btn { background: var(--surface2); border: 1px solid var(--card-border); border-radius: 100px; color: var(--muted); padding: 0.3rem 0.9rem; font-size: 0.82rem; cursor: pointer; transition: all 0.18s; font-family: 'DM Sans', sans-serif; }
+    .filter-btn:hover, .filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+    .hw-card { background: var(--surface); border: 1px solid var(--card-border); border-radius: 16px; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; animation: fadeUp 0.4s ease both; }
+    .hw-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+    .card-img-wrap { position: relative; aspect-ratio: 4/3; background: var(--surface2); cursor: pointer; overflow: hidden; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
     .hw-card:hover .card-img-wrap img { transform: scale(1.04); }
-
-    .img-count {
-      position: absolute;
-      bottom: 8px; right: 8px;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(4px);
-      border-radius: 100px;
-      padding: 0.2rem 0.55rem;
-      font-size: 0.72rem;
-      color: white;
-    }
-
-    .card-body {
-      padding: 1rem 1.1rem 1.1rem;
-    }
-
-    .card-name {
-      font-weight: 600;
-      font-size: 1rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .card-meta {
-      display: flex;
-      gap: 0.75rem;
-      color: var(--muted);
-      font-size: 0.8rem;
-    }
-
-    .card-subject {
-      background: rgba(255,209,102,0.12);
-      color: var(--accent2);
-      border-radius: 6px;
-      padding: 0.1rem 0.5rem;
-      font-size: 0.75rem;
-      font-weight: 500;
-    }
-
-    .card-actions {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 0.75rem;
-    }
-
-    .like-btn {
-      background: none;
-      border: 1px solid var(--card-border);
-      border-radius: 100px;
-      color: var(--muted);
-      padding: 0.25rem 0.75rem;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: all 0.18s;
-      font-family: 'DM Sans', sans-serif;
-      display: flex; align-items: center; gap: 0.35rem;
-    }
-
-    .like-btn:hover, .like-btn.liked {
-      background: rgba(255,107,53,0.15);
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .delete-btn {
-      background: none;
-      border: none;
-      color: #555;
-      cursor: pointer;
-      font-size: 0.85rem;
-      padding: 0.25rem 0.5rem;
-      transition: color 0.18s;
-    }
-
+    .img-count { position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); border-radius: 100px; padding: 0.2rem 0.55rem; font-size: 0.72rem; color: white; }
+    .card-body { padding: 1rem 1.1rem 1.1rem; }
+    .card-name { font-weight: 600; font-size: 1rem; margin-bottom: 0.25rem; }
+    .card-meta { display: flex; gap: 0.75rem; color: var(--muted); font-size: 0.8rem; align-items: center; flex-wrap: wrap; }
+    .card-subject { background: rgba(255,209,102,0.12); color: var(--accent2); border-radius: 6px; padding: 0.1rem 0.5rem; font-size: 0.75rem; font-weight: 500; }
+    .card-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+    .like-btn { background: none; border: 1px solid var(--card-border); border-radius: 100px; color: var(--muted); padding: 0.25rem 0.75rem; font-size: 0.8rem; cursor: pointer; transition: all 0.18s; font-family: 'DM Sans', sans-serif; display: flex; align-items: center; gap: 0.35rem; }
+    .like-btn:hover, .like-btn.liked { background: rgba(255,107,53,0.15); border-color: var(--accent); color: var(--accent); }
+    .delete-btn { background: none; border: none; color: #555; cursor: pointer; font-size: 0.85rem; padding: 0.25rem 0.5rem; transition: color 0.18s; }
     .delete-btn:hover { color: #ff4444; }
-
-    /* ── LIGHTBOX ── */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.92);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 1000; align-items: center; justify-content: center; }
     .lightbox.open { display: flex; }
-
-    .lightbox-inner {
-      position: relative;
-      max-width: 90vw;
-      max-height: 90vh;
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .lightbox-inner img {
-      max-width: 85vw;
-      max-height: 85vh;
-      border-radius: 12px;
-      object-fit: contain;
-    }
-
-    .lb-btn {
-      background: rgba(255,255,255,0.1);
-      border: none;
-      color: white;
-      width: 44px; height: 44px;
-      border-radius: 50%;
-      font-size: 1.3rem;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.18s;
-    }
-
+    .lightbox-inner { position: relative; max-width: 90vw; max-height: 90vh; display: flex; align-items: center; gap: 1rem; }
+    .lightbox-inner img { max-width: 85vw; max-height: 85vh; border-radius: 12px; object-fit: contain; }
+    .lb-btn { background: rgba(255,255,255,0.1); border: none; color: white; width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; cursor: pointer; flex-shrink: 0; transition: background 0.18s; }
     .lb-btn:hover { background: rgba(255,255,255,0.2); }
-
-    .lb-close {
-      position: fixed;
-      top: 1.5rem; right: 1.5rem;
-      background: rgba(255,255,255,0.1);
-      border: none;
-      color: white;
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    /* ── EMPTY STATE ── */
-    .empty {
-      text-align: center;
-      padding: 4rem 2rem;
-      color: var(--muted);
-    }
-
+    .lb-close { position: fixed; top: 1.5rem; right: 1.5rem; background: rgba(255,255,255,0.1); border: none; color: white; width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; }
+    .loading { text-align: center; padding: 3rem; color: var(--muted); grid-column: 1/-1; }
+    .spinner { width: 36px; height: 36px; border: 3px solid var(--surface2); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 1rem; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .empty { text-align: center; padding: 4rem 2rem; color: var(--muted); grid-column: 1/-1; }
     .empty-icon { font-size: 3.5rem; margin-bottom: 1rem; display: block; opacity: 0.4; }
-
-    /* ── TOAST ── */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%) translateY(120%);
-      background: var(--surface2);
-      border: 1px solid var(--accent);
-      border-radius: 100px;
-      padding: 0.6rem 1.5rem;
-      font-size: 0.9rem;
-      z-index: 2000;
-      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
-      white-space: nowrap;
-    }
-
+    .online-dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; display: inline-block; margin-right: 0.4rem; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .toast { position: fixed; bottom: 2rem; left: 50%; transform: translateX(-50%) translateY(120%); background: var(--surface2); border: 1px solid var(--accent); border-radius: 100px; padding: 0.6rem 1.5rem; font-size: 0.9rem; z-index: 2000; transition: transform 0.35s cubic-bezier(.34,1.56,.64,1); white-space: nowrap; }
     .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* ── ANIMATIONS ── */
-    @keyframes fadeDown {
-      from { opacity: 0; transform: translateY(-18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ── SCROLLBAR ── */
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 10px; }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: var(--bg); } ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 10px; }
   </style>
 </head>
 <body>
 
 <header>
-  <div class="logo-badge">📚 Osztályos portál</div>
+  <div class="logo-badge"><span class="online-dot"></span>Élő • Osztályos portál</div>
   <h1>Házi<span>feladat</span><br>megosztó</h1>
-  <p class="subtitle">Töltsd fel a képeket — az egész osztály látja!</p>
+  <p class="subtitle">Töltsd fel a képeket — az egész osztály látja valós időben!</p>
 </header>
 
-<!-- Upload card -->
 <div class="upload-wrap">
   <div class="upload-card">
     <div class="field-row">
-      <div class="field">
-        <label>Neved</label>
-        <input type="text" id="inp-name" placeholder="pl. Kovács Anna" />
-      </div>
-      <div class="field">
-        <label>Tantárgy</label>
-        <input type="text" id="inp-subject" placeholder="pl. Matek, Magyar..." />
-      </div>
+      <div class="field"><label>Neved</label><input type="text" id="inp-name" placeholder="pl. Kovács Anna" /></div>
+      <div class="field"><label>Tantárgy</label><input type="text" id="inp-subject" placeholder="pl. Matek, Magyar..." /></div>
     </div>
-
     <div class="drop-zone" id="drop-zone">
       <span class="drop-icon">🖼️</span>
       <p><strong>Kattints</strong> vagy húzd ide a képeket</p>
-      <p>JPG, PNG, WEBP – max. 10 kép egyszerre</p>
+      <p>JPG, PNG, WEBP – max. 5 kép egyszerre</p>
     </div>
     <input type="file" id="file-input" accept="image/*" multiple />
-
     <div class="preview-strip" id="preview-strip"></div>
-
     <button class="submit-btn" id="submit-btn">✅ Feltöltés az osztálynak</button>
   </div>
 </div>
 
-<!-- Gallery -->
 <div class="gallery-section">
   <div class="section-header">
     <h2 class="section-title">Beküldött feladatok</h2>
-    <span class="count-badge" id="count-badge">0 bejegyzés</span>
+    <span class="count-badge" id="count-badge">…</span>
   </div>
-
-  <div class="filter-bar" id="filter-bar">
-    <button class="filter-btn active" data-filter="all">Összes</button>
-  </div>
-
-  <div class="grid" id="gallery"></div>
+  <div class="filter-bar" id="filter-bar"><button class="filter-btn active" data-filter="all">Összes</button></div>
+  <div class="grid" id="gallery"><div class="loading"><div class="spinner"></div><p>Betöltés…</p></div></div>
 </div>
 
-<!-- Lightbox -->
 <div class="lightbox" id="lightbox">
   <button class="lb-close" id="lb-close">✕</button>
   <div class="lightbox-inner">
@@ -552,67 +132,58 @@
     <button class="lb-btn" id="lb-next">›</button>
   </div>
 </div>
-
-<!-- Toast -->
 <div class="toast" id="toast"></div>
 
-<script>
-  // ── STATE ──────────────────────────────────────────────────────────────────
-  const STORE_KEY = 'hazifeladat_v2';
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc, updateDoc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; }
-    catch { return []; }
-  }
+  const app = initializeApp({
+    apiKey: "AIzaSyDo8T_-2aCfpRwN1xKvOENhV9zizckF0kk",
+    authDomain: "hazi-e7b04.firebaseapp.com",
+    projectId: "hazi-e7b04",
+    storageBucket: "hazi-e7b04.firebasestorage.app",
+    messagingSenderId: "821965976404",
+    appId: "1:821965976404:web:c64c02ab27a220454a4ec1"
+  });
+  const db = getFirestore(app);
+  const hwCol = collection(db, "homework");
 
-  function save(data) {
-    localStorage.setItem(STORE_KEY, JSON.stringify(data));
-  }
+  let entries = [], pendingFiles = [], lbImages = [], lbIdx = 0, activeFilter = 'all';
+  const likedIds = new Set(JSON.parse(localStorage.getItem('liked_ids') || '[]'));
 
-  let entries = load();
-  let pendingFiles = []; // {dataUrl, name}
-  let lbImages = [];
-  let lbIdx = 0;
-  let activeFilter = 'all';
-
-  // ── TOAST ──────────────────────────────────────────────────────────────────
   function toast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
+    t.textContent = msg; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2500);
   }
 
-  // ── FILE HANDLING ──────────────────────────────────────────────────────────
+  // File handling
   const dropZone = document.getElementById('drop-zone');
   const fileInput = document.getElementById('file-input');
   const previewStrip = document.getElementById('preview-strip');
-
   dropZone.addEventListener('click', () => fileInput.click());
-
-  dropZone.addEventListener('dragover', e => {
-    e.preventDefault();
-    dropZone.classList.add('drag-over');
-  });
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
   dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
-  dropZone.addEventListener('drop', e => {
-    e.preventDefault();
-    dropZone.classList.remove('drag-over');
-    handleFiles(Array.from(e.dataTransfer.files));
-  });
-
-  fileInput.addEventListener('change', () => {
-    handleFiles(Array.from(fileInput.files));
-    fileInput.value = '';
-  });
+  dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.classList.remove('drag-over'); handleFiles(Array.from(e.dataTransfer.files)); });
+  fileInput.addEventListener('change', () => { handleFiles(Array.from(fileInput.files)); fileInput.value = ''; });
 
   function handleFiles(files) {
-    const imgs = files.filter(f => f.type.startsWith('image/')).slice(0, 10 - pendingFiles.length);
+    const imgs = files.filter(f => f.type.startsWith('image/')).slice(0, 5 - pendingFiles.length);
     imgs.forEach(f => {
       const reader = new FileReader();
       reader.onload = ev => {
-        pendingFiles.push({ dataUrl: ev.target.result, name: f.name });
-        renderPreviews();
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const max = 900; let w = img.width, h = img.height;
+          if (w > max || h > max) { if (w > h) { h = Math.round(h * max / w); w = max; } else { w = Math.round(w * max / h); h = max; } }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          pendingFiles.push({ dataUrl: canvas.toDataURL('image/jpeg', 0.78) });
+          renderPreviews();
+        };
+        img.src = ev.target.result;
       };
       reader.readAsDataURL(f);
     });
@@ -621,192 +192,108 @@
   function renderPreviews() {
     previewStrip.innerHTML = '';
     pendingFiles.forEach((f, i) => {
-      const wrap = document.createElement('div');
-      wrap.className = 'thumb-wrap';
-      wrap.innerHTML = `
-        <img class="thumb" src="${f.dataUrl}" alt="előnézet" />
-        <button class="thumb-remove" data-i="${i}">×</button>
-      `;
+      const wrap = document.createElement('div'); wrap.className = 'thumb-wrap';
+      wrap.innerHTML = `<img class="thumb" src="${f.dataUrl}" /><button class="thumb-remove" data-i="${i}">×</button>`;
       previewStrip.appendChild(wrap);
     });
-
-    previewStrip.querySelectorAll('.thumb-remove').forEach(btn => {
-      btn.addEventListener('click', () => {
-        pendingFiles.splice(+btn.dataset.i, 1);
-        renderPreviews();
-      });
-    });
+    previewStrip.querySelectorAll('.thumb-remove').forEach(btn => btn.addEventListener('click', () => { pendingFiles.splice(+btn.dataset.i, 1); renderPreviews(); }));
   }
 
-  // ── SUBMIT ─────────────────────────────────────────────────────────────────
-  document.getElementById('submit-btn').addEventListener('click', () => {
+  // Submit
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.addEventListener('click', async () => {
     const name = document.getElementById('inp-name').value.trim();
     const subject = document.getElementById('inp-subject').value.trim();
-
     if (!name) { toast('⚠️ Add meg a neved!'); return; }
     if (!subject) { toast('⚠️ Add meg a tantárgyat!'); return; }
-    if (pendingFiles.length === 0) { toast('⚠️ Válassz legalább egy képet!'); return; }
-
-    const entry = {
-      id: Date.now(),
-      name,
-      subject,
-      images: pendingFiles.map(f => f.dataUrl),
-      time: new Date().toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
-      likes: 0,
-      liked: false
-    };
-
-    entries.unshift(entry);
-    save(entries);
-    pendingFiles = [];
-    renderPreviews();
-    document.getElementById('inp-name').value = '';
-    document.getElementById('inp-subject').value = '';
-    renderGallery();
-    toast('🎉 Sikeresen feltöltve!');
-    document.querySelector('.gallery-section').scrollIntoView({ behavior: 'smooth' });
+    if (!pendingFiles.length) { toast('⚠️ Válassz legalább egy képet!'); return; }
+    submitBtn.disabled = true; submitBtn.textContent = '⏳ Feltöltés…';
+    try {
+      await addDoc(hwCol, { name, subject, images: pendingFiles.map(f => f.dataUrl), likes: 0, createdAt: serverTimestamp() });
+      pendingFiles = []; renderPreviews();
+      document.getElementById('inp-name').value = '';
+      document.getElementById('inp-subject').value = '';
+      toast('🎉 Sikeresen feltöltve!');
+      document.querySelector('.gallery-section').scrollIntoView({ behavior: 'smooth' });
+    } catch(e) { toast('❌ Hiba: ' + e.message); }
+    submitBtn.disabled = false; submitBtn.textContent = '✅ Feltöltés az osztálynak';
   });
 
-  // ── GALLERY ────────────────────────────────────────────────────────────────
-  function getSubjects() {
-    const s = new Set(entries.map(e => e.subject));
-    return [...s];
-  }
+  // Realtime
+  onSnapshot(query(hwCol, orderBy('createdAt', 'desc')), snap => {
+    entries = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderGallery();
+  });
 
-  function renderFilters() {
-    const bar = document.getElementById('filter-bar');
-    bar.innerHTML = `<button class="filter-btn ${activeFilter === 'all' ? 'active' : ''}" data-filter="all">Összes</button>`;
-    getSubjects().forEach(sub => {
-      const btn = document.createElement('button');
-      btn.className = 'filter-btn' + (activeFilter === sub ? ' active' : '');
-      btn.dataset.filter = sub;
-      btn.textContent = sub;
-      bar.appendChild(btn);
-    });
-    bar.querySelectorAll('.filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeFilter = btn.dataset.filter;
-        renderGallery();
-      });
-    });
+  function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function formatTime(ts) {
+    if (!ts) return '';
+    const d = ts.toDate ? ts.toDate() : new Date(ts);
+    return d.toLocaleString('hu-HU', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
   function renderGallery() {
-    renderFilters();
-    const gallery = document.getElementById('gallery');
-    const filtered = activeFilter === 'all' ? entries : entries.filter(e => e.subject === activeFilter);
+    const bar = document.getElementById('filter-bar');
+    const subjects = [...new Set(entries.map(e => e.subject).filter(Boolean))];
+    bar.innerHTML = `<button class="filter-btn ${activeFilter==='all'?'active':''}" data-filter="all">Összes</button>`;
+    subjects.forEach(sub => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn' + (activeFilter===sub?' active':'');
+      btn.dataset.filter = sub; btn.textContent = sub; bar.appendChild(btn);
+    });
+    bar.querySelectorAll('.filter-btn').forEach(btn => btn.addEventListener('click', () => { activeFilter = btn.dataset.filter; renderGallery(); }));
 
+    const filtered = activeFilter==='all' ? entries : entries.filter(e => e.subject===activeFilter);
     document.getElementById('count-badge').textContent = filtered.length + ' bejegyzés';
+    const gallery = document.getElementById('gallery');
 
-    if (filtered.length === 0) {
-      gallery.innerHTML = `
-        <div class="empty" style="grid-column:1/-1">
-          <span class="empty-icon">📭</span>
-          <p>Még nincs feltöltött házi feladat.<br>Legyél az első!</p>
-        </div>`;
+    if (!filtered.length) {
+      gallery.innerHTML = `<div class="empty"><span class="empty-icon">📭</span><p>Még nincs feltöltött házi feladat.<br>Legyél az első!</p></div>`;
       return;
     }
-
     gallery.innerHTML = '';
-    filtered.forEach((entry, visIdx) => {
+    filtered.forEach((entry, i) => {
+      const liked = likedIds.has(entry.id);
       const card = document.createElement('div');
-      card.className = 'hw-card';
-      card.style.animationDelay = `${visIdx * 0.05}s`;
-
-      const realIdx = entries.indexOf(entry);
-      const cover = entry.images[0];
-      const multi = entry.images.length > 1 ? `<span class="img-count">+${entry.images.length - 1} kép</span>` : '';
-
+      card.className = 'hw-card'; card.style.animationDelay = `${i*0.04}s`;
+      const imgs = entry.images || [];
+      const multi = imgs.length > 1 ? `<span class="img-count">+${imgs.length-1} kép</span>` : '';
       card.innerHTML = `
-        <div class="card-img-wrap" data-id="${entry.id}">
-          <img src="${cover}" alt="házi" loading="lazy" />
-          ${multi}
-        </div>
+        <div class="card-img-wrap"><img src="${imgs[0]||''}" loading="lazy" alt="házi"/>${multi}</div>
         <div class="card-body">
           <div class="card-name">${esc(entry.name)}</div>
-          <div class="card-meta">
-            <span class="card-subject">${esc(entry.subject)}</span>
-            <span>🕐 ${entry.time}</span>
-          </div>
+          <div class="card-meta"><span class="card-subject">${esc(entry.subject)}</span><span>🕐 ${formatTime(entry.createdAt)}</span></div>
           <div class="card-actions">
-            <button class="like-btn ${entry.liked ? 'liked' : ''}" data-id="${entry.id}">
-              ❤️ ${entry.likes}
-            </button>
-            <button class="delete-btn" data-id="${entry.id}" title="Törlés">🗑️</button>
+            <button class="like-btn ${liked?'liked':''}">❤️ ${entry.likes||0}</button>
+            <button class="delete-btn" title="Törlés">🗑️</button>
           </div>
-        </div>
-      `;
-
-      // Open lightbox
-      card.querySelector('.card-img-wrap').addEventListener('click', () => {
-        openLightbox(entry.images, 0);
+        </div>`;
+      card.querySelector('.card-img-wrap').addEventListener('click', () => openLightbox(imgs, 0));
+      card.querySelector('.like-btn').addEventListener('click', async () => {
+        const already = likedIds.has(entry.id);
+        if (already) likedIds.delete(entry.id); else likedIds.add(entry.id);
+        localStorage.setItem('liked_ids', JSON.stringify([...likedIds]));
+        await updateDoc(doc(db,'homework',entry.id), { likes: (entry.likes||0) + (already?-1:1) });
       });
-
-      // Like
-      card.querySelector('.like-btn').addEventListener('click', e => {
-        e.stopPropagation();
-        entry.liked = !entry.liked;
-        entry.likes += entry.liked ? 1 : -1;
-        save(entries);
-        renderGallery();
+      card.querySelector('.delete-btn').addEventListener('click', async () => {
+        if (confirm('Biztosan törlöd?')) { await deleteDoc(doc(db,'homework',entry.id)); toast('🗑️ Törölve.'); }
       });
-
-      // Delete
-      card.querySelector('.delete-btn').addEventListener('click', e => {
-        e.stopPropagation();
-        if (confirm('Biztosan törlöd ezt a bejegyzést?')) {
-          entries.splice(realIdx, 1);
-          save(entries);
-          renderGallery();
-          toast('🗑️ Törölve.');
-        }
-      });
-
       gallery.appendChild(card);
     });
   }
 
-  function esc(str) {
-    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-
-  // ── LIGHTBOX ───────────────────────────────────────────────────────────────
-  function openLightbox(imgs, idx) {
-    lbImages = imgs;
-    lbIdx = idx;
-    updateLb();
-    document.getElementById('lightbox').classList.add('open');
-  }
-
-  function updateLb() {
-    document.getElementById('lb-img').src = lbImages[lbIdx];
-  }
-
-  document.getElementById('lb-close').addEventListener('click', () => {
-    document.getElementById('lightbox').classList.remove('open');
-  });
-  document.getElementById('lb-prev').addEventListener('click', () => {
-    lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length;
-    updateLb();
-  });
-  document.getElementById('lb-next').addEventListener('click', () => {
-    lbIdx = (lbIdx + 1) % lbImages.length;
-    updateLb();
-  });
-  document.getElementById('lightbox').addEventListener('click', e => {
-    if (e.target === document.getElementById('lightbox'))
-      document.getElementById('lightbox').classList.remove('open');
-  });
+  // Lightbox
+  function openLightbox(imgs, idx) { lbImages=imgs; lbIdx=idx; document.getElementById('lb-img').src=lbImages[lbIdx]; document.getElementById('lightbox').classList.add('open'); }
+  document.getElementById('lb-close').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+  document.getElementById('lb-prev').addEventListener('click', () => { lbIdx=(lbIdx-1+lbImages.length)%lbImages.length; document.getElementById('lb-img').src=lbImages[lbIdx]; });
+  document.getElementById('lb-next').addEventListener('click', () => { lbIdx=(lbIdx+1)%lbImages.length; document.getElementById('lb-img').src=lbImages[lbIdx]; });
+  document.getElementById('lightbox').addEventListener('click', e => { if(e.target===document.getElementById('lightbox')) document.getElementById('lightbox').classList.remove('open'); });
   document.addEventListener('keydown', e => {
     if (!document.getElementById('lightbox').classList.contains('open')) return;
-    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
-    if (e.key === 'ArrowLeft') { lbIdx = (lbIdx - 1 + lbImages.length) % lbImages.length; updateLb(); }
-    if (e.key === 'ArrowRight') { lbIdx = (lbIdx + 1) % lbImages.length; updateLb(); }
+    if (e.key==='Escape') document.getElementById('lightbox').classList.remove('open');
+    if (e.key==='ArrowLeft') { lbIdx=(lbIdx-1+lbImages.length)%lbImages.length; document.getElementById('lb-img').src=lbImages[lbIdx]; }
+    if (e.key==='ArrowRight') { lbIdx=(lbIdx+1)%lbImages.length; document.getElementById('lb-img').src=lbImages[lbIdx]; }
   });
-
-  // ── INIT ───────────────────────────────────────────────────────────────────
-  renderGallery();
 </script>
 </body>
 </html>
